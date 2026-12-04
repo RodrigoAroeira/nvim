@@ -10,3 +10,23 @@ vim.api.nvim_create_autocmd("TextYankPost", {
     end,
     pattern = "*",
 })
+
+vim.api.nvim_create_autocmd("User", {
+    pattern = "VeryLazy",
+    callback = function()
+        -- Runs after LazyVim's keymaps, autocmds, and VeryLazy plugins
+        vim.diagnostic.enable(false)
+        vim.lsp.inlay_hint.enable(false)
+    end,
+})
+
+vim.api.nvim_create_autocmd("LspAttach", {
+    callback = function(ev)
+        vim.schedule(function()
+            -- Runs after LazyVim/nvim-lspconfig finishes setting buffer-local LSP keymaps/options
+            vim.lsp.inlay_hint.enable(false, { bufnr = ev.buf })
+            -- Example: delete or overwrite an LSP buffer mapping LazyVim set
+            -- pcall(vim.keymap.del, "n", "K", { buffer = ev.buf })
+        end)
+    end,
+})

@@ -8,14 +8,7 @@ for _, file in ipairs(vim.fn.readdir(config_path)) do
   end
 end
 
-vim.opt.fillchars = table.concat(
-  vim.tbl_filter(function(item)
-    return not vim.startswith(item, "eob:") -- Remove eob from lazy config
-  end, vim.split(vim.o.fillchars, ",", { plain = true })),
-  ","
-)
-
-vim.cmd("colorscheme gruber-darker")
+vim.opt.fillchars:remove("eob:")
 
 -- List characters
 vim.opt.wrap = false
@@ -28,4 +21,8 @@ vim.opt.listchars = {
   precedes = "‹", -- when lines continue left
 }
 
-_ = pcall(require, "tweaks")
+vim.diagnostic.enable(false)
+vim.lsp.inlay_hint.enable(false)
+
+vim.wo.number = false
+vim.wo.relativenumber = false
