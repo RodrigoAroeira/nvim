@@ -1,0 +1,3 @@
+return {
+	'RodrigoAroeira/tick.nvim'
+}
